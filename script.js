@@ -6,7 +6,7 @@ const av=(u,c='')=>`<div class="av ${c}">${u.avatar?`<img src="${u.avatar}">`:in
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const hm=d=>new Date(d).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
 function toast(t){const e=$('#toast');e.textContent=t;e.hidden=0;setTimeout(()=>e.hidden=1,3500)}
-const fail=(w='MENU')=>toast(`WADUH ${(me?.name||'KAMU').toUpperCase()}!! ${w} INI LAGI ADA KENDALA MOHON BERSABAR YAA`);
+const fail=()=>toast('WADUH MASIH ADA KENDALA NIH');
 async function up(file,path){const {error}=await sb.storage.from('media').upload(path,file,{upsert:true});if(error)throw error;return sb.storage.from('media').getPublicUrl(path).data.publicUrl}
 // LOGIN
 $('#lb').onclick=async()=>{const n=$('#ln').value.trim(),u=$('#lu').value.trim().toLowerCase().replace(/\s/g,''),e=$('#le');e.textContent='';
@@ -16,7 +16,7 @@ $('#lb').onclick=async()=>{const n=$('#ln').value.trim(),u=$('#lu').value.trim()
    return e.textContent=`Username sudah dipakai. Coba: ${alt.join(', ')}`}
   if(x){me=x;await sb.from('users').update({name:n}).eq('username',u);me.name=n}
   else{const {data,error}=await sb.from('users').insert({username:u,name:n,role:'USER',device:did}).select().single();if(error)throw error;me=data}
-  localStorage.am_user=JSON.stringify(me);enter()}catch(err){fail('MENU')}};
+  localStorage.am_user=JSON.stringify(me);enter()}catch(err){fail();e.textContent='Detail: '+(err.message||JSON.stringify(err))}};
 function enter(){$('#login').hidden=1;$('#loader').hidden=0;setTimeout(()=>{$('#loader').hidden=1;$('#app').hidden=0;go('home');loadPl()},1500)}
 // NAV
 async function go(p){page=p;const v=$('#view');v.classList.add('out');await new Promise(r=>setTimeout(r,180));v.classList.remove('out');v.style.animation='none';v.offsetHeight;v.style.animation='';
