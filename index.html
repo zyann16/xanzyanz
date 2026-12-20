@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AM PREM</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="loader"><div class="card ld"><h2>MEMUAT...</h2><div class="bar"><i></i></div></div></div>
+<div class="app" id="login"><div class="card y"><div class="av">AP</div><h1>AM PREM</h1></div>
+<div class="card cr"><h2>MASUK</h2><label>NAMA</label><input id="ln" placeholder="nama panggilan"><label>USERNAME</label><input id="lu" placeholder="username kamu">
+<p id="le" class="err"></p><button class="btn y" id="lb">MASUK</button></div></div>
+<div class="app" id="app" hidden>
+<header class="card y"><div class="hrow"><div class="av" id="hav">AP</div><div><small id="hsub">AM PREM</small><h1 id="ht">PROFIL</h1></div><button class="btn sm" id="bell">PESAN</button></div>
+<div class="row"><button class="btn b" id="theme"><span class="dots"><i style="background:#FFD93D"></i><i style="background:#FF6B9D"></i><i></i></span>GANTI WARNA</button><button class="btn w" id="mus">♫ MUSIK</button></div></header>
+<main id="view"></main>
+<nav class="card b"><button data-p="home">HOME</button><button data-p="tools">TOOLS</button><button data-p="chat">GB CHAT</button><button data-p="profile">PROFILE</button></nav></div>
+<div id="modal" hidden></div><div id="toast" hidden></div><audio id="au"></audio>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="supabase-config.js"></script><script src="script.js"></script></body></html>
