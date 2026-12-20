@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s),sb=supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
-const dev=localStorage.am_dev||(localStorage.am_dev=crypto.randomUUID());
+const did=localStorage.am_dev||(localStorage.am_dev=crypto.randomUUID());
 let me=JSON.parse(localStorage.am_user||'null'),page='home',chan,pl=[],ti=0;
 const COL=['#FFD93D','#FF6B9D','#4D96FF'],ini=n=>(n||'AP').trim().slice(0,2).toUpperCase();
 const av=(u,c='')=>`<div class="av ${c}">${u.avatar?`<img src="${u.avatar}">`:ini(u.name)}</div>`;
@@ -12,10 +12,10 @@ async function up(file,path){const {error}=await sb.storage.from('media').upload
 $('#lb').onclick=async()=>{const n=$('#ln').value.trim(),u=$('#lu').value.trim().toLowerCase().replace(/\s/g,''),e=$('#le');e.textContent='';
  if(!n||!u)return e.textContent='Isi NAMA dan USERNAME dulu.';
  try{const {data:x}=await sb.from('users').select('*').eq('username',u).maybeSingle();
-  if(x&&x.device!==dev){const alt=[];for(let i=0;i<3;i++){const c=u+Math.floor(Math.random()*900+100);const {data:t}=await sb.from('users').select('username').eq('username',c).maybeSingle();if(!t)alt.push(c)}
+  if(x&&x.device!==did){const alt=[];for(let i=0;i<3;i++){const c=u+Math.floor(Math.random()*900+100);const {data:t}=await sb.from('users').select('username').eq('username',c).maybeSingle();if(!t)alt.push(c)}
    return e.textContent=`Username sudah dipakai. Coba: ${alt.join(', ')}`}
   if(x){me=x;await sb.from('users').update({name:n}).eq('username',u);me.name=n}
-  else{const {data,error}=await sb.from('users').insert({username:u,name:n,role:'USER',device:dev}).select().single();if(error)throw error;me=data}
+  else{const {data,error}=await sb.from('users').insert({username:u,name:n,role:'USER',device:did}).select().single();if(error)throw error;me=data}
   localStorage.am_user=JSON.stringify(me);enter()}catch(err){fail('MENU')}};
 function enter(){$('#login').hidden=1;$('#loader').hidden=0;setTimeout(()=>{$('#loader').hidden=1;$('#app').hidden=0;go('home');loadPl()},1500)}
 // NAV
